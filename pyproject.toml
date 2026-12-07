@@ -1,0 +1,17 @@
+[project]
+name = "ddb-banking"
+version = "0.1.0"
+description = "Banking transfers on a three-node CockroachDB cluster"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "psycopg[binary,pool]>=3.2",
+    "pydantic>=2.8",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "httpx>=0.27",
+]
