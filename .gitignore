@@ -2,8 +2,5 @@ __pycache__/
 *.pyc
 .venv/
 .pytest_cache/
-data/
-report/*.docx
-report/*.pdf
-docs/figures/*.png
-loadtest/results/*.json
+uvicorn.*.log
+report/pdf_check/

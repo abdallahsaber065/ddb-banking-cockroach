@@ -1,0 +1,28 @@
+digraph architecture {
+  rankdir=LR;
+  graph [fontname="Segoe UI", fontsize=11, bgcolor="white", pad=0.3];
+  node [shape=box, style="rounded,filled", fontname="Segoe UI", fontsize=10, color="#5d6673"];
+  edge [fontname="Segoe UI", fontsize=9, color="#5d6673"];
+
+  client [label="load client\n30 concurrent", fillcolor="#eef4fa"];
+  api [label="FastAPI\nretry + idempotency\npool router", fillcolor="#eef4fa"];
+  haproxy [label="HAProxy :26257\nexternal SQL entry", fillcolor="#fdf7e6"];
+
+  subgraph cluster_db {
+    label="docker compose network";
+    fontname="Segoe UI";
+    color="#d9dee4";
+    roach1 [label="roach1\n26257", fillcolor="#e8f1f9"];
+    roach2 [label="roach2\n26257", fillcolor="#e8f1f9"];
+    roach3 [label="roach3\n26257", fillcolor="#e8f1f9"];
+  }
+
+  client -> api [label="HTTP"];
+  api -> roach1 [label="pool 1"];
+  api -> roach2 [label="pool 2"];
+  api -> roach3 [label="pool 3"];
+  haproxy -> roach1 [style=dashed, label="checks"];
+  haproxy -> roach2 [style=dashed];
+  haproxy -> roach3 [style=dashed];
+  {rank=same; api; haproxy}
+}

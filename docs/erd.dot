@@ -1,0 +1,46 @@
+digraph ERD {
+  rankdir=LR;
+  graph [fontname="Segoe UI", fontsize=11, bgcolor="white", pad=0.3];
+  node [shape=plaintext, fontname="Segoe UI", fontsize=10];
+  edge [fontname="Segoe UI", fontsize=9, color="#5d6673"];
+
+  accounts [label=<
+    <table border="0" cellborder="1" cellspacing="0" cellpadding="5">
+      <tr><td bgcolor="#1d5c8f"><font color="white"><b>accounts</b></font></td></tr>
+      <tr><td align="left">id UUID PK</td></tr>
+      <tr><td align="left">owner STRING</td></tr>
+      <tr><td align="left">balance DECIMAL(14,2) CHECK &gt;= 0</td></tr>
+      <tr><td align="left">created_at TIMESTAMPTZ</td></tr>
+    </table>
+  >];
+
+  transfers [label=<
+    <table border="0" cellborder="1" cellspacing="0" cellpadding="5">
+      <tr><td bgcolor="#1d5c8f"><font color="white"><b>transfers</b></font></td></tr>
+      <tr><td align="left">id UUID PK</td></tr>
+      <tr><td align="left">idempotency_key STRING UNIQUE</td></tr>
+      <tr><td align="left">from_account UUID FK</td></tr>
+      <tr><td align="left">to_account UUID FK</td></tr>
+      <tr><td align="left">amount DECIMAL(14,2) CHECK &gt; 0</td></tr>
+      <tr><td align="left">status STRING</td></tr>
+      <tr><td align="left">created_at TIMESTAMPTZ</td></tr>
+    </table>
+  >];
+
+  ledger [label=<
+    <table border="0" cellborder="1" cellspacing="0" cellpadding="5">
+      <tr><td bgcolor="#1d5c8f"><font color="white"><b>ledger_entries</b></font></td></tr>
+      <tr><td align="left">id UUID PK</td></tr>
+      <tr><td align="left">transfer_id UUID FK</td></tr>
+      <tr><td align="left">account_id UUID FK</td></tr>
+      <tr><td align="left">direction STRING debit/credit</td></tr>
+      <tr><td align="left">amount DECIMAL(14,2)</td></tr>
+      <tr><td align="left">created_at TIMESTAMPTZ</td></tr>
+    </table>
+  >];
+
+  accounts -> transfers [label="  sends"];
+  accounts -> transfers [label="  receives"];
+  transfers -> ledger [label="  posts"];
+  accounts -> ledger [label="  affects"];
+}
