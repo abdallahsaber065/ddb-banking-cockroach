@@ -1,0 +1,48 @@
+{
+  "run_id": "86c60019",
+  "started_at": "2026-12-07T21:47:00.876245+00:00",
+  "config": {
+    "clients": 40,
+    "transfers": 2000,
+    "duration": 0,
+    "accounts": 100
+  },
+  "elapsed_seconds": 90.5,
+  "requests": 2000,
+  "ok": 2000,
+  "error_rate": 0.0,
+  "status_counts": {
+    "201": 2000
+  },
+  "throughput_rps": 22.1,
+  "latency_ms": {
+    "mean": 1740.72,
+    "p50": 1271.76,
+    "p95": 5000.79,
+    "p99": 8300.76
+  },
+  "stats_before": {
+    "requests": 0,
+    "transfers": 6017,
+    "retries": 0,
+    "duplicates": 0,
+    "accounts": 386,
+    "moved": "17929.00",
+    "live_nodes": 3,
+    "total_nodes": 3
+  },
+  "stats_after": {
+    "requests": 2000,
+    "transfers": 8017,
+    "retries": 465,
+    "duplicates": 0,
+    "accounts": 386,
+    "moved": "23876.00",
+    "live_nodes": 3,
+    "total_nodes": 3
+  },
+  "retries_during_run": 465,
+  "transfers_during_run": 2000,
+  "balances_preserved": true,
+  "sample_errors": []
+}

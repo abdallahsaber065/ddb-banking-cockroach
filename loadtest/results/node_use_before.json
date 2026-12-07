@@ -1,0 +1,44 @@
+{
+  "captured_at": "2026-12-07T22:04:18.184845+00:00",
+  "nodes": [
+    {
+      "host": "roach1",
+      "metrics": {
+        "sql.select.count": 3424.0,
+        "sql.insert.count": 9537.0,
+        "sql.update.count": 7929.0,
+        "sql.txn.commit.count": 4304.0,
+        "sql.txn.begin.count": 5946.0,
+        "sql.query.count": 33023.0,
+        "sql.failure.count": 4.0
+      },
+      "share_percent": 33.79
+    },
+    {
+      "host": "roach2",
+      "metrics": {
+        "sql.query.count": 34209.0,
+        "sql.select.count": 3641.0,
+        "sql.update.count": 8364.0,
+        "sql.txn.begin.count": 6042.0,
+        "sql.txn.commit.count": 4675.0,
+        "sql.insert.count": 9836.0,
+        "sql.failure.count": 2.0
+      },
+      "share_percent": 35.0
+    },
+    {
+      "host": "roach3",
+      "metrics": {
+        "sql.failure.count": 4.0,
+        "sql.txn.begin.count": 5541.0,
+        "sql.insert.count": 8831.0,
+        "sql.txn.commit.count": 3894.0,
+        "sql.select.count": 3165.0,
+        "sql.update.count": 7233.0,
+        "sql.query.count": 30512.0
+      },
+      "share_percent": 31.22
+    }
+  ]
+}

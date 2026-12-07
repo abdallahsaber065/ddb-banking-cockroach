@@ -1,0 +1,29 @@
+{
+  "captured_at": "2026-12-07T21:57:35.353107+00:00",
+  "nodes": [
+    {
+      "host": "roach1",
+      "node_id": 1,
+      "statements": 1224,
+      "first_attempts": 1224,
+      "retries_reported": 0,
+      "share_percent": 9.9
+    },
+    {
+      "host": "roach2",
+      "node_id": 3,
+      "statements": 5827,
+      "first_attempts": 5827,
+      "retries_reported": 0,
+      "share_percent": 47.14
+    },
+    {
+      "host": "roach3",
+      "node_id": 2,
+      "statements": 5311,
+      "first_attempts": 5311,
+      "retries_reported": 0,
+      "share_percent": 42.96
+    }
+  ]
+}

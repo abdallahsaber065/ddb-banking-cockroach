@@ -38,6 +38,17 @@ services:
       - roach3
     restart: "no"
 
+  api:
+    build: .
+    environment:
+      DATABASE_URLS: postgresql://root@roach1:26257/bank?sslmode=disable,postgresql://root@roach2:26257/bank?sslmode=disable,postgresql://root@roach3:26257/bank?sslmode=disable
+    ports:
+      - "127.0.0.1:8088:8000"
+    volumes:
+      - ./:/app
+    depends_on:
+      - haproxy
+
   haproxy:
     image: haproxy:3.4
     ports:
@@ -54,3 +65,7 @@ volumes:
   roach1-data:
   roach2-data:
   roach3-data:
+
+
+
+
